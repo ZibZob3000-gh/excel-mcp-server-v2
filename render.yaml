@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: excel-mcp-server
+    env: docker
+    plan: free
+    repo: https://github.com/ZibZob3000-gh/excel-mcp-server
+    dockerfilePath: ./Dockerfile
+    envVars:
+      - key: EXCEL_FILES_PATH
+        value: /data
+      - key: FASTMCP_PORT
+        value: 8017
+    disk:
+      name: data
+      mountPath: /data
+      sizeGB: 1
