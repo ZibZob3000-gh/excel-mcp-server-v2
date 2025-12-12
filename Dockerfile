@@ -1,24 +1,21 @@
-# Use the official Python image
+# Use Python slim image
 FROM python:3.11-slim
 
-# Install uv (fast Python package installer)
-RUN pip install uv
-
-# Set work directory
 WORKDIR /app
 
 # Copy project files
 COPY . .
 
-# Install Python dependencies via uv
-RUN uv pip install --system .
+# Install dependencies
+RUN pip install --upgrade pip
+RUN pip install .
 
-# Expose the MCP port
+# Environment variables
+ENV FASTMCP_PORT=8017
+ENV EXCEL_FILES_PATH=/data
+
+# Expose the port (optional, mostly for clarity)
 EXPOSE 8017
 
-# Start the MCP server
-CMD ["excel-mcp-server", "streamable-http"]
-FROM ubuntu:latest
-LABEL authors="ThibaudVandendooren"
-
-ENTRYPOINT ["top", "-b"]
+# Start MCP server using dynamic port
+CMD ["sh", "-c", "excel-mcp-server streamable-http --port ${FASTMCP_PORT}"]

@@ -3,7 +3,7 @@ services:
     name: excel-mcp-server
     env: docker
     plan: free
-    repo: https://github.com/ZibZob3000-gh/excel-mcp-server
+    repo: https://github.com/ZibZob3000-gh/excel-mcp-server-v2
     dockerfilePath: ./Dockerfile
     envVars:
       - key: EXCEL_FILES_PATH
